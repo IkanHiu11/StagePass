@@ -51,37 +51,27 @@ EventTicketing/
 
 ## Getting Started
 
-### 1. Configure Environment Variables
+For the detailed, Windows-specific fresh-install instructions, Supabase safety notes, Prisma commands, and troubleshooting, see [`docs/installation-guide.md`](docs/installation-guide.md). The old `.env.example` copy commands are omitted because those example files are not present in this repository.
 
-Copy the example environment files if you want custom credentials:
-
-```bash
-cp .env.example .env
-cp server/.env.example server/.env
-cp client/.env.example client/.env
-```
-
-> Never commit `.env` files or real production secrets.
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 npm run install:all
 ```
 
-### 3. Start PostgreSQL & Apply Migrations + Seed
+### 2. Configure Environment and Database
 
-With Docker Compose:
+Create `server/.env` with a development `DATABASE_URL`, `CLIENT_URL=http://localhost:5173`, and a private `JWT_SECRET` of at least 32 characters. Do not reuse production credentials. Generate Prisma Client and apply migrations only after confirming the database target:
 
 ```bash
-npm run db:up
+npm --prefix server run prisma:validate
+npm --prefix server run prisma:generate
 npm run db:deploy
-npm run db:seed
 ```
 
-*(If using a local PostgreSQL installation instead of Docker, ensure a database matching `server/.env`'s `DATABASE_URL` is running, then run `npm run db:deploy` and `npm run db:seed`.)*
+Only seed a fresh, disposable development database. `npm run db:seed` creates/upserts demo users, events, transactions, and tickets; do not run it against an already seeded/shared database.
 
-### 4. Start Backend & Frontend
+### 3. Start Backend & Frontend
 
 In separate terminals:
 

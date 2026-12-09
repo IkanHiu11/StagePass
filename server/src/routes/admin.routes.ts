@@ -10,6 +10,12 @@ import {
   listAdminTicketsHandler,
   verifyAndCheckInTicketHandler,
 } from '../controllers/ticket.controller';
+import {
+  deleteUserHandler,
+  getUserHandler,
+  listUsersHandler,
+  updateUserHandler,
+} from '../controllers/user-management.controller';
 import { authenticate, requireRole } from '../middleware/auth.middleware';
 import { checkInRateLimiter } from '../middleware/rateLimit.middleware';
 import { validateRequest } from '../middleware/validate.middleware';
@@ -24,6 +30,11 @@ import {
   listTransactionsQuerySchema,
   transactionIdParamSchema,
 } from '../validators/transaction.validator';
+import {
+  listUsersQuerySchema,
+  updateUserSchema,
+  userIdParamSchema,
+} from '../validators/user-management.validator';
 
 const adminRouter = Router();
 
@@ -49,6 +60,15 @@ adminRouter.get('/status', (req: Request, res: Response) => {
     'Admin access verified',
   );
 });
+
+adminRouter.get('/users', validateRequest({ query: listUsersQuerySchema }), listUsersHandler);
+adminRouter.get('/users/:id', validateRequest({ params: userIdParamSchema }), getUserHandler);
+adminRouter.patch(
+  '/users/:id',
+  validateRequest({ params: userIdParamSchema, body: updateUserSchema }),
+  updateUserHandler,
+);
+adminRouter.delete('/users/:id', validateRequest({ params: userIdParamSchema }), deleteUserHandler);
 
 adminRouter.get('/payments', validateRequest({ query: paymentQuerySchema }), listPaymentsHandler);
 adminRouter.get('/payments/:transactionId', validateRequest({ params: paymentIdSchema }), getAdminPaymentHandler);

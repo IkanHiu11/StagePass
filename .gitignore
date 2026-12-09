@@ -26,3 +26,4 @@ Thumbs.db
 # Uploaded payment proofs (keep directory placeholder)
 server/uploads/*
 !server/uploads/.gitkeep
+server/uploads-academic-test/

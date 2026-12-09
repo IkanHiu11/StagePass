@@ -68,6 +68,12 @@ export function Navbar() {
               {user.role === 'ADMIN' ? (
                 <>
                   <Link
+                    to="/admin/users"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
+                  >
+                    <span>Users</span>
+                  </Link>
+                  <Link
                     to="/admin/events"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
                   >

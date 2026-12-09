@@ -52,6 +52,9 @@ const AdminPaymentsPage = lazy(() =>
 const AdminCheckInPage = lazy(() =>
   import('./pages/AdminCheckInPage').then((m) => ({ default: m.AdminCheckInPage })),
 );
+const AdminUsersPage = lazy(() =>
+  import('./pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })),
+);
 
 export function App() {
   return (
@@ -131,6 +134,14 @@ export function App() {
               element={
                 <ProtectedRoute allowedRoles={['ADMIN']}>
                   <AdminEventsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute allowedRoles={['ADMIN']}>
+                  <AdminUsersPage />
                 </ProtectedRoute>
               }
             />

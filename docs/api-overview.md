@@ -36,10 +36,10 @@ Base URL: `/api`
 - `GET /api/admin/transactions/:id` — View transaction details (`ADMIN`)
 - `PATCH /api/admin/transactions/:id/verify` — Verify payment & generate QR tickets (`ADMIN`)
 - `PATCH /api/admin/transactions/:id/reject` — Reject payment & restore inventory (`ADMIN`)
-- `GET /api/admin/users` — List registered users (`ADMIN`)
-- `GET /api/admin/users/:id` — View user details (`ADMIN`)
-- `PATCH /api/admin/users/:id` — Update user (`ADMIN`)
-- `DELETE /api/admin/users/:id` — Remove user (`ADMIN`)
+- `GET /api/admin/users` — Search and paginate safe user profiles (`ADMIN`)
+- `GET /api/admin/users/:id` — View safe profile and protected-history counts (`ADMIN`)
+- `PATCH /api/admin/users/:id` — Update name/email only; role/password fields are rejected (`ADMIN`)
+- `DELETE /api/admin/users/:id` — Delete only users without transaction/audit/check-in history; blocks self and last-admin deletion (`ADMIN`)
 
 ### Tickets (Phase 6)
 - `GET /api/tickets/my` — List verified e-tickets owned by the user

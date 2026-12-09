@@ -1,4 +1,4 @@
-import { CalendarCog, LogOut, ShieldCheck } from 'lucide-react';
+import { CalendarCog, LogOut, ShieldCheck, Users } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { useAuth } from '../contexts/AuthContext';
@@ -54,6 +54,13 @@ export function AdminDashboardPage() {
 
           <div className="flex flex-wrap gap-2">
             <Link
+              to="/admin/users"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-100"
+            >
+              <Users className="h-4 w-4" />
+              Manage Users
+            </Link>
+            <Link
               to="/admin/events"
               className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
             >
@@ -70,9 +77,6 @@ export function AdminDashboardPage() {
               to="/admin/payments"
               className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-100"
             >
-              Verify Payments
-            </Link>
-            <Link to="/admin/payments" className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-100">
               Verify Payments
             </Link>
           </div>
